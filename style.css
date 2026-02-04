@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND */
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffd1dc, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* FLOATING HEARTS */
+body::before,
+body::after {
+    content: "💖 💕 💗 💘";
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.3;
+    animation: float 14s linear infinite;
+}
+
+body::after {
+    animation-duration: 18s;
+    top: 100%;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 45px 60px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(255, 77, 109, 0.35);
+    animation: pop 0.8s ease;
+    position: relative;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* TITLE */
+.card h1 {
+    color: #ff4d6d;
+    margin-bottom: 35px;
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+}
+
+/* BUTTONS */
+.buttons {
+    position: relative;
+    height: 90px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* YES */
+.yes {
+    background: linear-gradient(135deg, #ff4d6d, #ff1f4a);
+    color: white;
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.5);
+}
+
+.yes:hover {
+    transform: scale(1.15);
+}
+
+/* NO */
+.no {
+    position: absolute;
+    background: #ddd;
+    color: #555;
+}
+
+/* LOVE NOTE */
+.love-note {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #ff4d6d;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: 0.6s ease;
+}
+
+.love-note.show {
+    opacity: 1;
+    transform: scale(1);
+}
